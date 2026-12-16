@@ -17,7 +17,7 @@ layout: default
     <article class="cs-row">
       <div class="cs-row__aside">
         <span class="cs-row__order">{{ item.order | default: forloop.index }}</span>
-        <span class="cs-row__status">Published</span>
+        <span class="cs-row__status">{{ item.project_status | default: "Published" | escape }}</span>
       </div>
 
       <div class="cs-row__content">

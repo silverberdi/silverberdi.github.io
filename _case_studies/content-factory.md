@@ -1,29 +1,26 @@
 ---
-title: "Content Factory — Deterministic Publishing Pipeline"
+title: "Content Factory: Simplifying an audiovisual production workflow"
 slug: content-factory
-order: "03"
-summary: "A staged Markdown publishing pipeline built around provider abstractions, boring contracts, and static-site compatibility."
+order: "04"
+name: "Content Factory"
+summary: "An audiovisual prototype for turning a podcast source into an editorial plan and script, and the decision to simplify the product around finishing one video."
 role: "Solutions Architect & Builder"
-engagement: "Editorial Pipeline"
-scope: "Pipeline Architecture · Provider Abstraction · Static Publishing"
-related_articles:
-  - 2026-05-15-the-pipeline-architecture
-  - 2026-06-03-the-provider-problem
+engagement: "Internal Product Prototype"
+scope: "Editorial Workflow · Provider Boundaries · Product Simplification"
+project_status: "In progress"
 published: true
 ---
 
-## 01 · Architectural Challenge
+## 01 · The problem
 
-Automating technical publishing without sacrificing editorial control or breaking static-site conventions requires strict separation between content generation, provider integration, and the final Markdown artifact.
+I wanted to produce short-form audiovisual content easily. The first implementation treated the workflow as a multi-user editorial operating system, with separate views for sourcing, triage, tasks and channels. That exposed useful capabilities, but made the job of one or two operators feel like running an enterprise console.
 
-## 02 · Decisions & Approach
+## 02 · Decisions and trade-offs
 
-The pipeline was structured as a sequence of small, composable stages targeting standard Jekyll Markdown files:
+- **Keep the editorial and provider boundaries.** The [Angular and .NET application](https://github.com/silverberdi/content-factory) separates the editorial workflow from AI, voice and visual integrations. That gives each step an explicit failure boundary without forcing the operator to navigate each subsystem.
+- **Start with one piece.** The podcast Shorts Studio brought the source, concept and script into one workflow. The next design keeps that interaction pattern and makes the output a downloadable vertical video. A connection to a social account should be necessary only for publishing, not for preparing or exporting the piece.
+- **Separate editorial identity from publishing destinations.** An editorial profile defines audience, language and focus. A connected account is a place to publish. Keeping those concepts distinct lets one piece be adapted for several destinations without blocking work if a platform account is unavailable.
 
-- Abstracted external AI and media providers behind uniform contracts to avoid vendor lock-in.
-- Kept the output format boring and inspectable: standard `_posts/YYYY-MM-DD-slug.md` files with explicit front matter.
-- Preserved GitHub Pages, `kramdown`, RSS (`jekyll-feed`), and historical permalinks without custom runtime servers.
+## 03 · Evidence and limits
 
-## 03 · Verifiable Outcomes
-
-New articles publish cleanly through standard Git commits, integrate seamlessly with Jekyll's Markdown pipeline, and remain portable across tools and editors.
+The Shorts Studio demonstrates planning and script generation. It does not yet prove video rendering, MP4 download or publishing end to end. The [private testing milestone](https://github.com/silverberdi/content-factory/issues/28) proposes validating the core workflow without depending on Google login or public exposure. This is a product simplification in progress, not a finished production system.

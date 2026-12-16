@@ -7,7 +7,7 @@ layout: default
 </div>
 
 <header class="cs-detail-header">
-  <p class="eyebrow">Case Study {{ page.order }}{% if page.scope %} · {{ page.scope }}{% endif %}</p>
+  <p class="eyebrow">Case Study {{ page.order }}{% if page.scope %} · {{ page.scope }}{% endif %}{% if page.project_status %} · {{ page.project_status | escape }}{% endif %}</p>
   <h1 class="page-intro__title">{{ page.title }}</h1>
   {% if page.summary %}
   <p class="cs-detail-header__summary">{{ page.summary }}</p>
