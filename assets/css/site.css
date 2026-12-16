@@ -1055,3 +1055,218 @@ a:hover {
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
 }
+
+/* ==========================================================================
+   Articles Index & Post Detail (Rediseño 05)
+   ========================================================================== */
+
+.articles-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding-block: 1.5rem;
+  border-block: 1px solid var(--color-border);
+}
+
+.articles-filter-btn {
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--text-label-md);
+  line-height: var(--leading-label-md);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-variant);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.articles-filter-btn:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.articles-filter-btn[aria-pressed="true"] {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.articles-list__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  padding-block: 2.5rem;
+  border-block-end: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .articles-list__row {
+    grid-template-columns: 3fr 1fr 8fr;
+    gap: 1.5rem;
+    padding-block: 3rem;
+    align-items: baseline;
+  }
+}
+
+.articles-list__meta {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-label-sm);
+  line-height: var(--leading-label-sm);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-variant);
+}
+
+.articles-list__spacer {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .articles-list__spacer {
+    display: block;
+  }
+}
+
+.articles-list__title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-headline-md);
+  line-height: var(--leading-headline-md);
+  font-weight: 400;
+}
+
+.articles-list__title a {
+  text-decoration: none;
+}
+
+.articles-list__title a:hover {
+  text-decoration: underline;
+}
+
+.articles-list__excerpt {
+  margin: 0 0 1.25rem;
+  font-size: var(--text-body-md);
+  line-height: var(--leading-body-md);
+  color: var(--color-ink-variant);
+}
+
+.articles-list__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+}
+
+.articles-empty {
+  padding-block: 3rem;
+  font-size: var(--text-body-md);
+  color: var(--color-ink-variant);
+}
+
+/* Post Detail */
+.post-shell {
+  max-inline-size: 44rem;
+  margin-inline: auto;
+}
+
+.post-header {
+  padding-block-end: 2rem;
+  margin-block-end: 2rem;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.post-header__summary {
+  margin: 0;
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body-lg);
+  color: var(--color-ink-variant);
+}
+
+.post-cover {
+  margin: 0 0 2rem;
+}
+
+.post-cover img {
+  display: block;
+  inline-size: 100%;
+  border: 1px solid var(--color-border);
+}
+
+.post-content blockquote {
+  margin: 2rem 0;
+  padding-inline-start: 1.5rem;
+  border-inline-start: 1px solid var(--color-border);
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body-lg);
+  font-style: italic;
+}
+
+.post-content h2 {
+  margin-block: 2.5rem 1rem;
+}
+
+.post-content h3 {
+  margin-block: 2rem 0.75rem;
+}
+
+.post-content ul,
+.post-content ol {
+  margin-block: 0 1.25rem;
+  padding-inline-start: 1.5rem;
+}
+
+.post-content li + li {
+  margin-block-start: 0.4rem;
+}
+
+.post-related-cases {
+  margin-block-start: 3.5rem;
+  padding-block-start: 2rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.post-related-cases__list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  border-block: 1px solid var(--color-border);
+}
+
+.post-related-cases__item {
+  padding-block: 1rem;
+}
+
+.post-related-cases__item + .post-related-cases__item {
+  border-block-start: 1px solid var(--color-border);
+}
+
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-block-start: 3rem;
+  padding-block-start: 2rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+@media (min-width: 640px) {
+  .post-nav {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.post-nav__next {
+  text-align: start;
+}
+
+@media (min-width: 640px) {
+  .post-nav__next {
+    text-align: end;
+  }
+}

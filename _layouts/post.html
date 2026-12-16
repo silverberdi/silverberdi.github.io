@@ -2,82 +2,71 @@
 layout: default
 ---
 
-<!-- begin post -->
-<div class="container">
-  <div class="row">
-    <div class="col col-12">
-      <article class="post">
-        <div class="post-head">
-          <div class="post-tags">
-            {% if page.tags %}
-              {% for tag in page.tags %}
-              {% assign tag_color = site.data.tags[tag] | default: "var(--primary-color)" %}
-              <span class="post-tag" style="background-color: {{ tag_color }};">{{ tag }}</span>
-              {% endfor %}
-            {% endif %}
-          </div>
-          <h1 class="post-title">{{ page.title }}</h1>
-          <div class="post-meta">
-            <div class="post-meta__content">
-              <span class="post-meta__author">{{ page.author | default: site.author }}</span>
-              <div class="post-meta__bottom">
-                <span class="post-meta__date">{{ page.date | date_to_string | upcase }}</span>
-                {% if page.content %}
-                <span class="post-meta__reading-time"> · {{ page.content | number_of_words | divided_by: 200 | plus: 1 }} min read</span>
-                {% endif %}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {% if page.image %}
-        <div class="post-image">
-          <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" loading="lazy">
-        </div>
-        {% endif %}
-
-        <div class="post__content">
-          {{ content }}
-        </div>
-
-        <!-- Share -->
-        <div class="share">
-          <h3 class="share__title">Share this post</h3>
-          <div class="share__list">
-            <a href="https://twitter.com/intent/tweet?text={{ page.title | uri_escape }}&url={{ page.url | absolute_url }}" class="share__link" target="_blank" rel="noopener">
-              <i class="fa-brands fa-x-twitter"></i>
-            </a>
-            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url }}" class="share__link" target="_blank" rel="noopener">
-              <i class="fa-brands fa-linkedin-in"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Post Navigation -->
-        <div class="post__navigation">
-          {% if page.previous.url %}
-          <div class="post__prev">
-            <div class="prev__box">
-              <span class="post__nav__prev">Previous post</span>
-              <h4 class="post__nav__title">
-                <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title }}</a>
-              </h4>
-            </div>
-          </div>
-          {% endif %}
-          {% if page.next.url %}
-          <div class="post__next">
-            <div class="next__box">
-              <span class="post__nav__next">Next post</span>
-              <h4 class="post__nav__title">
-                <a href="{{ page.next.url | relative_url }}">{{ page.next.title }}</a>
-              </h4>
-            </div>
-          </div>
-          {% endif %}
-        </div>
-      </article>
-    </div>
+<article class="post-shell">
+  <div class="cs-back">
+    <a class="editorial-link" href="{{ '/articles/' | relative_url }}">&larr; Back to Articles</a>
   </div>
-</div>
-<!-- end post -->
+
+  <header class="post-header">
+    <p class="eyebrow">
+      {% if page.tags and page.tags.size > 0 %}{{ page.tags | join: " · " }} · {% endif %}
+      {{ page.date | date: "%b %d, %Y" }}
+      {% if page.content %} · {{ page.content | number_of_words | divided_by: 200 | plus: 1 }} min read{% endif %}
+    </p>
+    <h1 class="page-intro__title">{{ page.title }}</h1>
+    {% if page.description %}
+    <p class="post-header__summary">{{ page.description }}</p>
+    {% endif %}
+  </header>
+
+  {% if page.image %}
+  <figure class="post-cover">
+    <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" loading="lazy">
+  </figure>
+  {% endif %}
+
+  <div class="post-content">
+    {{ content }}
+  </div>
+
+  {% assign matched_cases = "" | split: "" %}
+  {% for cs in site.case_studies %}
+    {% unless cs.draft == true or cs.published == false %}
+      {% if cs.related_articles %}
+        {% for ref_slug in cs.related_articles %}
+          {% if page.path contains ref_slug or page.url contains ref_slug %}
+            {% assign matched_cases = matched_cases | push: cs %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    {% endunless %}
+  {% endfor %}
+
+  {% if matched_cases.size > 0 %}
+  <section class="post-related-cases" aria-label="Related Case Studies">
+    <p class="eyebrow">Related Case Studies</p>
+    <ul class="post-related-cases__list">
+      {% for cs in matched_cases %}
+      <li class="post-related-cases__item">
+        <a class="cs-related__link" href="{{ cs.url | relative_url }}">{{ cs.title }} &rarr;</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <nav class="post-nav" aria-label="Post Navigation">
+    <div>
+      {% if page.previous.url %}
+      <p class="eyebrow">Previous</p>
+      <a class="editorial-link" href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>
+      {% endif %}
+    </div>
+    <div class="post-nav__next">
+      {% if page.next.url %}
+      <p class="eyebrow">Next</p>
+      <a class="editorial-link" href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>
+      {% endif %}
+    </div>
+  </nav>
+</article>
