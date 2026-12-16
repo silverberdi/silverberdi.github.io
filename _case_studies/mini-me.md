@@ -13,17 +13,30 @@ related_articles:
 published: true
 ---
 
-## 01 · The problem
+## 01 · Why I built it
 
-I wanted to spend less time relaying instructions between coding agents without giving up control of what reached a repository. The difficult part was what happened between the code and the merge: which change was authorized, which revision was tested, and whether a run could recover without duplicating work or overriding an operator decision.
+I was developing several products one change at a time with OpenSpec. The specs helped me clarify what I wanted, but I still had to move context between tools, notice when an agent had stalled, and verify that the thing it tested was the thing I was about to merge. Mini me started as an attempt to take that coordination off my plate without delegating architectural judgment.
 
-## 02 · Decisions and trade-offs
+The design problem was not how to run more models. It was how to run a change safely after a crash, a failed test, an ambiguous requirement, or a human decision that the agent could not make.
 
-- **Keep GitHub and OpenSpec in charge of different things.** GitHub Issues define incoming work; OpenSpec defines the change and its acceptance criteria. Mini me selects eligible work, prepares an isolated Git worktree and coordinates agents through the native OpenSpec workflow. Reusing that workflow avoids maintaining a second specification engine.
-- **Treat verification as evidence, not narration.** The quality contract calls for checks tied to the exact candidate commit and distinguishes focused tests from broader end-to-end coverage. An agent saying “tests passed” cannot substitute for missing evidence, and a result from a different commit does not validate the current candidate. Independent review is reserved for higher-risk changes so routine work does not pay the same cost.
-- **Separate execution from authority.** Project-specific workspaces and scoped GitHub access bound what the runner can touch. Operators decide which changes are authorized; agents work in branches, and reviewable PRs are the handoff. Product deployments remain with the project's own CI/CD.
-- **Make autonomy recoverable.** A run can resume or retry after defined technical failures, but without skipping a human gate. Recovery reconciles with GitHub instead of assuming local status is current. That adds state to reason about, but prevents a resumed run from treating an already closed or merged PR as open work.
+## 02 · Orchestration: use the workflow we already trust
 
-## 03 · Evidence and limits
+GitHub Issues are the work queue. An eligible issue maps to one cohesive OpenSpec change. A Git worktree gives the run its own checkout, and the agents use the native OpenSpec workflows to propose, apply, verify and archive the change. I kept proposal, implementation and independent review as separate responsibilities. Higher-risk changes can get a second set of eyes without forcing the same review cost on routine work.
 
-One recovery case made the trade-off tangible. When a run resumes at the PR step, it checks the current state in GitHub. An already closed or merged PR cannot stand in for the new work. Mini me is a personal engineering system; it does not deploy project changes. Its value is a reviewable delivery path, with evidence that shows what each run actually tested.
+I deliberately avoided making the orchestrator generate its own substitute for OpenSpec. GitHub owns ticket state, Git owns revisions, OpenSpec owns the specifications, and the orchestrator records enough in PostgreSQL to resume work and explain what happened. That makes reconciliation more important, but avoids two systems quietly disagreeing about which ticket or specification is authoritative.
+
+## 03 · Testing: prove which revision you tested
+
+The core rule is to tie evidence to a candidate commit. If the candidate changes, the old result does not validate the new revision. Focused tests should prove the issue's acceptance criteria; relevant regression and browser checks should protect the workflows the change could break. Mocked dependencies can be useful for isolating behavior, but their results do not establish that a real integration works.
+
+One example: on a game project, the browser checks exercised real user interactions, including drag and drop and assisted activity. The result showed those paths passed for a specific candidate. It did not certify every language, audio playback or the public deployment. I wanted the system to preserve that distinction instead of collapsing all of it into a green badge.
+
+## 04 · Security and autonomy: automate recovery, not authority
+
+Agents work within the authorized project and branch. Permissions and worktree isolation limit the scope of a run. Missing evidence, drift in the tested commit, or a decision outside the issue's authority should block progress rather than be guessed away. The operator keeps control of consequential decisions, and the project's own CI/CD owns production deployment.
+
+A recoverable run also needs to observe the remote state before repeating an action. We fixed a case where a resumed run could encounter a previously closed or merged PR. Recovery now distinguishes that historical PR from the review still required for the current run. Rules like that let the system resume technical work without turning retries into duplicate actions or using an old approval for new work.
+
+## 05 · What this proved
+
+The useful output is an issue that becomes an inspectable change: scope, candidate revision, verification and review remain connected. Mini me is in use as my personal development system. That does not mean every run finishes unattended or every design rule is equally mature. A run stopping with an actionable reason is often the correct result.
