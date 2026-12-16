@@ -395,6 +395,7 @@ a:hover {
 }
 
 .site-main pre {
+  max-inline-size: 100%;
   overflow-x: auto;
   padding: 1rem;
   background-color: var(--color-surface-low);
@@ -402,6 +403,13 @@ a:hover {
   border-radius: var(--radius-sm);
   font-size: var(--text-body-sm);
   line-height: var(--leading-body-sm);
+}
+
+.site-main table {
+  display: block;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
 }
 
 .site-main code {
@@ -1171,8 +1179,13 @@ a:hover {
 
 /* Post Detail */
 .post-shell {
+  min-inline-size: 0;
   max-inline-size: 44rem;
   margin-inline: auto;
+}
+
+.post-content {
+  min-inline-size: 0;
 }
 
 .post-header {
