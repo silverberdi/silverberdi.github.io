@@ -5,11 +5,11 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <title>{% if page.title %}{{ page.title }} — Silverio Bernal{% else %}{{ site.title }}{% endif %}</title>
   <meta name="description" content="{% if page.description %}{{ page.description }}{% elsif page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
 
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
-  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ "/feed.xml" | relative_url }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -17,59 +17,32 @@
   <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% elsif page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
   {% if page.image %}<meta name="twitter:image" content="{{ page.image | absolute_url }}">{% endif %}
 
-  <!-- Facebook OpenGraph -->
+  <!-- OpenGraph -->
   <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
   <meta property="og:description" content="{% if page.description %}{{ page.description }}{% elsif page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
   <meta property="og:url" content="{{ page.url | replace:'index.html','' | absolute_url }}">
   {% if page.image %}<meta property="og:image" content="{{ page.image | absolute_url }}">{% endif %}
 
-  <!-- Fonts -->
+  <!-- Typography: Newsreader + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 
-  <!-- Dark mode script (runs before render) -->
-  <script>
-    const defaultTheme = "dark";
-    const isToggleEnabled = true;
-    const userTheme = localStorage.getItem("theme");
-
-    function setTheme(mode) {
-      if (mode === "dark") {
-        document.documentElement.setAttribute("dark", "");
-        document.documentElement.classList.add("dark-mode");
-      } else if (mode === "light") {
-        document.documentElement.removeAttribute("dark");
-        document.documentElement.classList.remove("dark-mode");
-      }
-    }
-
-    if (isToggleEnabled) {
-      if (userTheme) {
-        setTheme(userTheme);
-      } else {
-        setTheme(defaultTheme);
-      }
-    }
-  </script>
-
-  <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 </head>
 <body>
-  <div class="global-wrap">
-    {% include header.html %}
-    {% include search.html %}
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <main class="content" aria-label="Content">
+  {% include header.html %}
+
+  <main id="main-content" class="site-main">
+    <div class="site-container">
       {{ content }}
-    </main>
+    </div>
+  </main>
 
-    {% include footer.html %}
-  </div>
+  {% include footer.html %}
 
-  <div class="top" title="Top"><i class="fa-solid fa-arrow-up"></i></div>
-
-  <script src="{{ "/assets/js/scripts.js" | relative_url }}"></script>
-  <script src="{{ "/assets/js/common.js" | relative_url }}"></script>
+  <script src="{{ '/assets/js/nav.js' | relative_url }}" defer></script>
 </body>
 </html>

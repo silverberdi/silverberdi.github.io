@@ -1,86 +1,33 @@
-<!-- begin footer -->
-<footer class="footer">
-  <div class="container">
-    <div class="row">
-      <div class="col col-12">
-        <div class="footer__inner">
-          <div class="row">
-            <div class="col col-4 col-d-12">
-              <div class="footer__info">
-                <h3 class="footer__info__title">{{ site.title }}</h3>
-                <p class="footer__info__description">{{ site.description }}</p>
-                <div class="footer__social">
-                  <div class="footer__social__list">
-                    {% if site.github_username %}
-                    <div class="footer__social__item">
-                      <a class="footer__social__link" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">
-                        <i class="fa-brands fa-github"></i>
-                      </a>
-                    </div>
-                    {% endif %}
-                    {% if site.twitter_username %}
-                    <div class="footer__social__item">
-                      <a class="footer__social__link" href="https://twitter.com/{{ site.twitter_username }}" target="_blank" rel="noopener">
-                        <i class="fa-brands fa-x-twitter"></i>
-                      </a>
-                    </div>
-                    {% endif %}
-                    {% if site.linkedin_username %}
-                    <div class="footer__social__item">
-                      <a class="footer__social__link" href="https://linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener">
-                        <i class="fa-brands fa-linkedin-in"></i>
-                      </a>
-                    </div>
-                    {% endif %}
-                  </div>
-                </div>
-              </div>
-            </div>
+{% assign current_url = page.url | default: '/' %}
+{% assign is_home = false %}
+{% if current_url == '/' or current_url == '/index.html' %}{% assign is_home = true %}{% endif %}
+{% assign is_cases = false %}
+{% if current_url contains '/case-studies' or page.layout == 'case-study' %}{% assign is_cases = true %}{% endif %}
+{% assign is_articles = false %}
+{% if current_url contains '/articles' or current_url contains '/archive' or current_url contains '/tags' or page.layout == 'post' %}{% assign is_articles = true %}{% endif %}
+{% assign is_about = false %}
+{% if current_url contains '/about' %}{% assign is_about = true %}{% endif %}
+{% assign is_contact = false %}
+{% if current_url contains '/contact' %}{% assign is_contact = true %}{% endif %}
+{% assign is_privacy = false %}
+{% if current_url contains '/privacy-policy' %}{% assign is_privacy = true %}{% endif %}
+{% assign is_terms = false %}
+{% if current_url contains '/terms' %}{% assign is_terms = true %}{% endif %}
 
-            <div class="col col-4 col-d-12">
-              <div class="footer__recent-posts">
-                <h3 class="footer__title">Recent Posts</h3>
-                {% for post in site.posts limit:3 %}
-                <div class="footer__recent-content">
-                  <a href="{{ post.url | relative_url }}" class="footer__recent-image">
-                    {% if post.image %}
-                    <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy">
-                    {% else %}
-                    <img src="{{ "/assets/images/post-default.svg" | relative_url }}" alt="{{ post.title }}" loading="lazy">
-                    {% endif %}
-                  </a>
-                  <div class="footer__recent-meta">
-                    <h4 class="footer__recent-title">
-                      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-                    </h4>
-                    <span class="footer__recent-date">{{ post.date | date_to_string | upcase }}</span>
-                  </div>
-                </div>
-                {% endfor %}
-              </div>
-            </div>
+<footer class="site-footer">
+  <div class="site-container site-footer__inner">
+    <p class="site-footer__copy">&copy; {{ site.time | date: '%Y' }} Silverio Bernal. All rights reserved.</p>
 
-            <div class="col col-4 col-d-12">
-              <h3 class="footer__title">Pages</h3>
-              <div class="footer-nav__list">
-                <a class="footer-nav__link" href="{{ "/about/" | relative_url }}">About</a>
-                <a class="footer-nav__link" href="{{ "/contact/" | relative_url }}">Contact</a>
-                <a class="footer-nav__link" href="{{ "/privacy-policy/" | relative_url }}">Privacy Policy</a>
-                <a class="footer-nav__link" href="{{ "/terms/" | relative_url }}">Terms</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="container">
-    <div class="row">
-      <div class="col col-12">
-        <div class="copyright">{{ site.time | date: '%Y' }} &copy; <a href="{{ "/" | relative_url }}">{{ site.title }}</a>.</div>
-      </div>
-    </div>
+    <nav class="site-footer__nav" aria-label="Footer Navigation">
+      <a class="site-footer__link" href="{{ '/' | relative_url }}"{% if is_home %} aria-current="page"{% endif %}>Home</a>
+      <a class="site-footer__link" href="{{ '/case-studies/' | relative_url }}"{% if is_cases %} aria-current="page"{% endif %}>Case Studies</a>
+      <a class="site-footer__link" href="{{ '/articles/' | relative_url }}"{% if is_articles %} aria-current="page"{% endif %}>Articles</a>
+      <a class="site-footer__link" href="{{ '/about/' | relative_url }}"{% if is_about %} aria-current="page"{% endif %}>About</a>
+      <a class="site-footer__link" href="{{ '/contact/' | relative_url }}"{% if is_contact %} aria-current="page"{% endif %}>Contact</a>
+      <span class="site-footer__legal">
+        <a class="site-footer__link" href="{{ '/privacy-policy/' | relative_url }}"{% if is_privacy %} aria-current="page"{% endif %}>Privacy Policy</a>
+        <a class="site-footer__link" href="{{ '/terms/' | relative_url }}"{% if is_terms %} aria-current="page"{% endif %}>Terms</a>
+      </span>
+    </nav>
   </div>
 </footer>
-<!-- end footer -->
