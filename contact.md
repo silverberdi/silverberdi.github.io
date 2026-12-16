@@ -79,7 +79,7 @@ description: Available for international remote Solutions Architect roles and ar
   <h2 id="send-a-message" tabindex="-1">Send a message</h2>
   <p class="home-hero__copy">Tell me a little about your project or the role you&rsquo;re hiring for.</p>
 
-  <form class="editorial-form" action="https://formspree.io/f/xpwzazyg" method="POST">
+  <form class="editorial-form" action="https://formspree.io/f/mnjwrkvg" method="POST">
     <div>
       <label class="editorial-form__label" for="contact-name">Your Name</label>
       <input id="contact-name" class="editorial-form__input" type="text" name="name" required>
