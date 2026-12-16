@@ -1,56 +1,101 @@
 ---
-layout: page
+layout: default
 title: Contact
 permalink: /contact/
+description: Available for international remote Solutions Architect roles and architectural advisory.
 ---
 
-# Get in Touch
+<section class="page-intro">
+  <p class="eyebrow">Contact &amp; Inquiries</p>
+  <h1 class="page-intro__title">Let&rsquo;s discuss your architecture.</h1>
+  <p class="page-intro__lead">
+    Available for international remote Solutions Architect roles, architectural reviews, and technical advisory.
+  </p>
+</section>
 
-Have a question, suggestion, or just want to say hi? Feel free to reach out!
+<section class="contact-grid">
+  <div class="contact-grid__channels">
+    <div class="contact-section-head">
+      <p class="eyebrow">01</p>
+      <h2>Direct Channels</h2>
+    </div>
+    <p class="home-hero__copy">
+      Select the most direct channel to schedule a conversation or send an inquiry.
+    </p>
 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px;">
-
-  <!-- Card: Schedule a Call -->
-  <div style="padding: 32px; border: 1px solid var(--border-color); border-radius: 16px; background: var(--background-alt-color-2);">
-    <img src="{{ "/assets/images/schedule.png" | relative_url }}" alt="Schedule a call" style="width: 100%; border-radius: 8px; margin-bottom: 16px; aspect-ratio: 16/9; object-fit: cover;">
-    <h3 style="margin-bottom: 12px; font-size: 20px;">Schedule a Call</h3>
-    <p style="margin-bottom: 24px; font-size: 15px; color: var(--text-alt-color);">Book a 30-minute slot to discuss your project or idea.</p>
-    <a href="https://calendly.com/silverio-bernal" class="button button--secondary button--big" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-        <line x1="16" y1="2" x2="16" y2="6"></line>
-        <line x1="8" y1="2" x2="8" y2="6"></line>
-        <line x1="3" y1="10" x2="21" y2="10"></line>
-      </svg>
-      Schedule a Call
-    </a>
+    <ul class="contact-channels-list">
+      <li class="contact-channels-list__item">
+        <a class="editorial-link" href="https://calendly.com/silverio-bernal" target="_blank" rel="noopener">
+          Schedule a call via Calendly &rarr;
+        </a>
+      </li>
+      {% if site.whatsapp_url %}
+      <li class="contact-channels-list__item">
+        <a class="editorial-link" href="{{ site.whatsapp_url }}" target="_blank" rel="noopener">
+          Message on WhatsApp &rarr;
+        </a>
+      </li>
+      {% endif %}
+      {% if site.email %}
+      <li class="contact-channels-list__item">
+        <a class="editorial-link" href="mailto:{{ site.email }}">
+          Send an email directly ({{ site.email }}) &rarr;
+        </a>
+      </li>
+      {% endif %}
+    </ul>
   </div>
 
-  <!-- Card: Send a Message -->
-  <div style="padding: 32px; border: 1px solid var(--border-color); border-radius: 16px; background: var(--background-alt-color-2);">
-    <h3 style="margin-bottom: 12px; font-size: 20px;">Send a Message</h3>
-    <p style="margin-bottom: 24px; font-size: 15px; color: var(--text-alt-color);">Prefer writing? Fill out the form and I'll get back to you.</p>
-    <form class="form" action="https://formspree.io/f/xpwzazyg" method="POST">
-      <div class="form__group">
-        <input type="text" class="form__input" name="name" placeholder="Your Name" required>
-      </div>
-      <div class="form__group">
-        <input type="email" class="form__input" name="_replyto" placeholder="Your Email" required>
-      </div>
-      <div class="form__group">
-        <textarea class="form__input" name="message" rows="7" placeholder="Your Message" required></textarea>
-      </div>
-      <div class="form__group">
-        <button type="submit" class="button button--primary button--big">Send Message</button>
-      </div>
-    </form>
+  <div class="contact-grid__scope">
+    <div class="contact-section-head">
+      <p class="eyebrow">02</p>
+      <h2>Engagement Scope</h2>
+    </div>
+
+    <div>
+      <article class="contact-scope-list__item">
+        <h3>Architecture Reviews &amp; Due Diligence</h3>
+        <p class="home-hero__copy">
+          Evaluation of distributed systems, scalability bottlenecks, resilience patterns, and domain boundaries before major milestones.
+        </p>
+      </article>
+
+      <article class="contact-scope-list__item">
+        <h3>Platform Modernization Roadmaps</h3>
+        <p class="home-hero__copy">
+          Incremental strategies for decoupling legacy monoliths, adopting cloud-native infrastructure, and establishing clear service contracts without halting delivery.
+        </p>
+      </article>
+
+      <article class="contact-scope-list__item">
+        <h3>Principal-Level Remote Leadership</h3>
+        <p class="home-hero__copy">
+          Embedded architectural guidance bridging product strategy with hands-on systems design and engineering mentorship.
+        </p>
+      </article>
+    </div>
   </div>
+</section>
 
-</div>
+<section class="contact-form-section" aria-label="Written Inquiry Form">
+  <p class="eyebrow">Alternative Written Inquiry</p>
+  <p class="home-hero__copy">
+    Prefer writing directly? You can also send a message below.
+  </p>
 
-## Other Ways to Reach Me
-
-- **Calendly**: [Schedule a call](https://calendly.com/silverio-bernal){:target="_blank"}
-- **GitHub**: [github.com/{{ site.github_username }}](https://github.com/{{ site.github_username }}){:target="_blank"}
-- **LinkedIn**: [linkedin.com/in/silveriobernal](https://linkedin.com/in/silveriobernal){:target="_blank"}
-- **Email**: [silverio.bernal@gmail.com](mailto:silverio.bernal@gmail.com)
+  <form class="editorial-form" action="https://formspree.io/f/xpwzazyg" method="POST">
+    <div>
+      <label class="editorial-form__label" for="contact-name">Your Name</label>
+      <input id="contact-name" class="editorial-form__input" type="text" name="name" required>
+    </div>
+    <div>
+      <label class="editorial-form__label" for="contact-email">Your Email</label>
+      <input id="contact-email" class="editorial-form__input" type="email" name="_replyto" required>
+    </div>
+    <div>
+      <label class="editorial-form__label" for="contact-message">Your Message</label>
+      <textarea id="contact-message" class="editorial-form__input" name="message" rows="5" required></textarea>
+    </div>
+    <button type="submit" class="editorial-form__submit">Send Message</button>
+  </form>
+</section>

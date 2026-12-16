@@ -1,45 +1,125 @@
 ---
-layout: page
-title: The Architect Behind the Code
+layout: default
+title: About
 permalink: /about/
+description: Over 25 years across software engineering, cloud-native modernization, and solutions architecture.
 ---
 
-<div class="hero-page__inner">
-  <p class="hero-page__description">I've spent over 25 years navigating the shifting tides of software engineering. From the early days of legacy systems to architecting cloud-native platforms for over a million users, my career has been a continuous exercise in problem-solving at scale.</p>
-  <p>I don't just build software; I design the systems that allow software to thrive.</p>
-</div>
+<section class="about-hero">
+  <div>
+    <p class="eyebrow">About · Solutions Architect</p>
+    <h1 class="page-intro__title">Silverio Bernal</h1>
+    <div class="about-hero__copy">
+      <p>
+        I've spent over 25 years navigating software engineering—from legacy enterprise systems to cloud-native platforms, spanning Finance, Healthcare, and Telco.
+      </p>
+      <p>
+        My work focuses on translating business constraints into resilient, maintainable system topologies—bridging product strategy, domain modeling, and hands-on engineering execution.
+      </p>
+    </div>
+  </div>
 
-<img src="{{ "/assets/images/about.png" | relative_url }}" alt="About Silverio" loading="lazy" style="border-radius: 16px; margin-bottom: 32px; width: 100%;">
+  <div>
+    <figure class="home-portrait">
+      <div class="home-portrait__frame">
+        <img
+          src="{{ '/assets/images/silverio-bernal.webp' | relative_url }}"
+          alt="Silverio Bernal — Solutions Architect"
+          class="home-portrait__img"
+          width="600"
+          height="800"
+          loading="eager"
+        >
+      </div>
+      <figcaption class="home-portrait__caption">Silverio Bernal — Solutions Architect</figcaption>
+    </figure>
+  </div>
+</section>
 
-## A Journey Through Systems
+<section class="editorial-split">
+  <div>
+    <p class="eyebrow">01</p>
+    <h2>Architectural Philosophy</h2>
+  </div>
+  <div class="editorial-split__body">
+    <div class="editorial-stack__item">
+      <h3>Clarity before complexity</h3>
+      <p class="home-hero__copy">
+        Accidental complexity slows engineering teams down. Every abstraction must earn its place through operational clarity and maintainability.
+      </p>
+    </div>
+    <div class="editorial-stack__item">
+      <h3>Explicit trade-offs</h3>
+      <p class="home-hero__copy">
+        Good architecture makes compromises explicit—documenting why a boundary or protocol was chosen and what it intentionally defers.
+      </p>
+    </div>
+    <div class="editorial-stack__item">
+      <h3>Durable boundaries</h3>
+      <p class="home-hero__copy">
+        Clear domain and service boundaries allow systems to evolve incrementally without requiring full-system rewrites.
+      </p>
+    </div>
+  </div>
+</section>
 
-My path has taken me through Finance, Healthcare, and Telco—industries where "good enough" isn't an option. Whether I was founding and scaling a software factory managing 50+ projects or leading technical strategy for national-scale banking applications, the goal has always been the same: precision, scalability, and impact.
+<section class="editorial-split">
+  <div>
+    <p class="eyebrow">02</p>
+    <h2>Core Capabilities</h2>
+  </div>
+  <div class="capabilities-grid">
+    <div class="capabilities-grid__item">
+      <h3>Backend &amp; Cloud</h3>
+      <p class="home-hero__copy">Azure, .NET Core, microservices architecture, and event-driven systems.</p>
+    </div>
+    <div class="capabilities-grid__item">
+      <h3>Frontend Engineering</h3>
+      <p class="home-hero__copy">Angular (v2 through v21), TypeScript, and maintainable web architectures.</p>
+    </div>
+    <div class="capabilities-grid__item">
+      <h3>AI &amp; Orchestration</h3>
+      <p class="home-hero__copy">Microsoft Certified Azure AI Engineer and guardrailed AI-assisted development pipelines.</p>
+    </div>
+    <div class="capabilities-grid__item">
+      <h3>Technical Leadership</h3>
+      <p class="home-hero__copy">Solution Architect, Tech Lead, Certified Scrum Master (SMC), and Registered Product Owner.</p>
+    </div>
+  </div>
+</section>
 
-Currently, I serve as a Technical Consultant at Perficient, where I bridge the gap between complex backend microservices and modern, responsive frontends.
+<section class="editorial-split">
+  <div>
+    <p class="eyebrow">03</p>
+    <h2>Selected Experience &amp; Credentials</h2>
+  </div>
+  <div class="editorial-split__body">
+    <div class="editorial-stack__item">
+      <div class="experience-row__header">
+        <h3>Perficient — Technical Consultant</h3>
+        <span class="eyebrow">Enterprise Delivery</span>
+      </div>
+      <p class="home-hero__copy">
+        Bridging complex backend microservices and modern frontend architectures for enterprise clients.
+      </p>
+    </div>
 
-## Beyond the Stack
+    <div class="editorial-stack__item">
+      <div class="experience-row__header">
+        <h3>Personal Architecture &amp; AI Systems</h3>
+        <span class="eyebrow">Pilopia · Mini-Me · Content Factory</span>
+      </div>
+      <p class="home-hero__copy">
+        Designing domain-first platforms, guardrailed multi-stage AI workflows, and deterministic publishing pipelines.
+      </p>
+    </div>
 
-I've worn many hats: Solution Architect, Tech Lead, Scrum Master, and Product Owner. This mix of roles has taught me that the best technical solutions are worthless if they don't align with the product vision.
-
-Today, my focus has shifted toward the next frontier: Generative AI integration. I'm obsessed with how we can move beyond simple chatbots to create autonomous, "AI-based" development pipelines that actually understand the *why* behind the code.
-
-## Why This Blog?
-
-I'm currently pursuing a dual MBA and Master in International Administration, while wrapping up my B.S. in Software Engineering. This blog is where my academic research, my decades of professional "battle scars," and my experiments with AI like Dairector meet.
-
-I'm here to share what works, what fails, and how we can build a more intelligent future for software engineering.
-
-## Technical Snapshot
-
-**Core Expertise:** Azure, .NET Core, and Microservices Architecture.
-
-**Frontend:** Expert-level Angular (from v2 all the way to v21) and TypeScript.
-
-**AI & Cloud:** Microsoft Certified Azure AI Engineer and Developer Associate.
-
-**Leadership:** Certified Scrum Master (SMC) and Registered Product Owner.
-
-<div style="margin-top: 32px; display: flex; gap: 16px; flex-wrap: wrap;">
-  <a href="/assets/docs/resume.pdf" class="button button--primary" target="_blank">Download My Full Resume (PDF)</a>
-  <a href="https://linkedin.com/in/{{ site.linkedin_username }}" class="button button--secondary" target="_blank">Connect on LinkedIn</a>
-</div>
+    <div class="editorial-stack__item">
+      <div class="home-hero__links" style="margin-block-start: 0; padding-block-start: 0; border-block-start: 0;">
+        <a class="editorial-link" href="{{ '/assets/docs/resume.pdf' | relative_url }}" target="_blank" rel="noopener">Download CV (PDF) &rarr;</a>
+        <a class="editorial-link" href="{{ '/case-studies/' | relative_url }}">Explore case studies &rarr;</a>
+        <a class="editorial-link" href="{{ '/contact/' | relative_url }}">Get in touch &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
