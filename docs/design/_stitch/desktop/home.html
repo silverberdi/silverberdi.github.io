@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Silverman.pro — Silverio Bernal, Solutions Architect</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#f4f3f1",
+            "on-tertiary-container": "#868383",
+            "surface-container-highest": "#e3e2e0",
+            "background": "#faf9f6",
+            "on-surface-variant": "#464742",
+            "surface-tint": "#5f5e5d",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#e2dfd9",
+            "primary-fixed-dim": "#c9c6c4",
+            "surface-variant": "#e3e2e0",
+            "secondary-fixed-dim": "#c9c6c0",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-background": "#1a1c1a",
+            "primary-container": "#1c1c1a",
+            "inverse-primary": "#c9c6c4",
+            "tertiary-fixed": "#e6e1e1",
+            "surface": "#faf9f6",
+            "secondary-fixed": "#e5e2dc",
+            "on-primary-container": "#858382",
+            "on-primary-fixed": "#1c1c1a",
+            "surface-bright": "#faf9f6",
+            "on-secondary-fixed": "#1c1c18",
+            "outline": "#767872",
+            "on-primary-fixed-variant": "#474745",
+            "on-surface": "#1a1c1a",
+            "inverse-on-surface": "#f2f1ee",
+            "primary": "#000000",
+            "tertiary-fixed-dim": "#cac5c5",
+            "on-error": "#ffffff",
+            "secondary": "#5f5e5a",
+            "on-secondary-fixed-variant": "#474742",
+            "tertiary-container": "#1c1b1b",
+            "tertiary": "#000000",
+            "surface-container": "#efeeeb",
+            "error": "#ba1a1a",
+            "surface-dim": "#dbdad7",
+            "on-tertiary-fixed": "#1c1b1b",
+            "error-container": "#ffdad6",
+            "surface-container-high": "#e9e8e5",
+            "inverse-surface": "#2f312f",
+            "outline-variant": "#c7c7c0",
+            "on-tertiary-fixed-variant": "#484646",
+            "on-primary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-container": "#63635e",
+            "primary-fixed": "#e5e2e0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "margin": "2rem",
+            "space-lg": "2rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "4rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Newsreader"],
+            "headline-lg": ["Newsreader"],
+            "headline-md": ["Newsreader"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Newsreader"],
+            "display-lg-mobile": ["Newsreader"],
+            "body-sm": ["Inter"],
+            "body-md": ["Newsreader"],
+            "body-lg": ["Newsreader"],
+            "label-lg": ["Inter"],
+            "headline-lg-mobile": ["Newsreader"],
+            "label-md": ["Inter"]
+          },
+          "fontSize": {
+            "display-lg": ["56px", { "lineHeight": "62px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-lg": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-sm": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "500" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-md": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "body-lg": ["20px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-container selection:text-on-primary">
+<header class="w-full bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full max-w-6xl mx-auto px-8 py-6">
+<a class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface tracking-tight" href="#top">Silverio Bernal <span class="font-label-sm text-label-sm text-on-surface-variant ml-2">Solutions Architect</span></a>
+<nav aria-label="Primary Navigation" class="flex items-center gap-8"><a class="font-label-md text-label-md text-on-surface dark:text-inverse-on-surface underline underline-offset-4 decoration-1" href="#top">Home</a><a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#experience">Case Studies</a><a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#articles">Articles</a><a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#about">About</a><a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#contact">Contact</a></nav>
+</div>
+</header>
+<main class="w-full max-w-6xl mx-auto px-8" id="top">
+<section class="pt-16 pb-16 border-b border-outline-variant">
+<div class="pb-12 border-b border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-4">Solutions Architecture &amp; Technical Strategy</p>
+<h1 class="font-display-lg text-display-lg text-on-surface max-w-5xl">Designing resilient distributed systems and pragmatic technical architectures.</h1>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 pt-12">
+<div class="lg:col-span-5 lg:pr-12 lg:border-r lg:border-outline-variant pb-10 lg:pb-0">
+<figure>
+<img alt="Black and white portrait of Silverio Bernal" class="w-full aspect-[3/4] object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTkYBw1DIoJw6yVfHiYIgG_XGYaZvtJvldoJ6X0PDhQIi9uxBEuPxCVrrhfKv7PXFyGfUNQgsuwJ4YHkPVq56LwcYX1DchFFdX66L4vd48lX0G7NmgXvQVX9fn-HcbmaE5DSMamP6J-pSbe3T149DV0DxgTmahyE873A7hIgrSor_piqCUU0rYvP5fk6fTnGYbFYvclyKrK4IOeeb5OKHEPqKWJQ9QYufRoFYcY-M-3MQRa1SNLvCSaA"/>
+<figcaption class="font-label-sm text-label-sm text-on-surface-variant mt-3">Silverio Bernal — Solutions Architect</figcaption>
+</figure>
+</div>
+<div class="lg:col-span-7 lg:pl-12 flex flex-col justify-between" id="about">
+<div class="space-y-6">
+<p class="font-body-lg text-body-lg text-on-surface">
+              I partner with engineering leaders, CTOs, and technical founders to untangle architectural complexity, stabilize high-throughput platforms, and establish durable engineering foundations.
+            </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              With over a decade of experience across cloud-native modernization, event-driven backends, and cross-functional technical leadership, my work focuses on clarity over novelty—aligning system topology directly with business constraints and operational reality.
+            </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Currently available for international remote roles and select independent architecture consulting engagements.
+            </p>
+</div>
+<div class="pt-10 mt-10 border-t border-outline-variant flex flex-wrap items-center gap-8">
+<a class="font-label-lg text-label-lg text-on-surface underline underline-offset-4 decoration-1 hover:text-on-surface-variant transition-colors duration-200" href="#experience">View experience</a>
+<a class="font-label-lg text-label-lg text-on-surface underline underline-offset-4 decoration-1 hover:text-on-surface-variant transition-colors duration-200" href="#contact">Discuss a project</a>
+</div>
+</div>
+</div>
+</section>
+<section class="py-16 border-b border-outline-variant">
+<div class="mb-10">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Core Practice</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3">
+<div class="pb-8 md:pb-0 md:pr-8 md:border-r md:border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-3">01</p>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">Distributed Systems</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Designing fault-tolerant service boundaries, event-driven workflows, and idempotent data pipelines that remain predictable under partial failure and shifting load.
+          </p>
+</div>
+<div class="py-8 md:py-0 md:px-8 md:border-r md:border-outline-variant border-t md:border-t-0 border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-3">02</p>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">Cloud-Native Modernization</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Guiding incremental migrations from coupled monoliths to modular, observable cloud infrastructure without halting product delivery or inflating operational overhead.
+          </p>
+</div>
+<div class="pt-8 md:pt-0 md:pl-8 border-t md:border-t-0 border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-3">03</p>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">Technical Strategy</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Translating executive objectives into concrete architectural roadmaps, build-versus-buy evaluations, and clear decision records that empower autonomous teams.
+          </p>
+</div>
+</div>
+</section>
+<section class="py-16 border-b border-outline-variant" id="experience">
+<div class="mb-10">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Featured Case Study &amp; Experience</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12">
+<div class="lg:col-span-5 lg:pr-12 lg:border-r lg:border-outline-variant pb-10 lg:pb-0">
+<p class="font-label-md text-label-md text-on-surface-variant mb-4">Pilopia · Principal Architecture Engagement</p>
+<blockquote class="font-headline-lg text-headline-lg text-on-surface">
+            “Resilience is rarely achieved by adding complexity; it emerges when system boundaries mirror the natural seams of the domain.”
+          </blockquote>
+</div>
+<div class="lg:col-span-7 lg:pl-12 space-y-8">
+<div class="pb-6 border-b border-outline-variant">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Architectural Challenge</h3>
+<p class="font-body-md text-body-md text-on-surface">
+              Pilopia required a unified, resilient platform capable of coordinating multi-tenant workflows and asynchronous integrations while maintaining strict data consistency and clear operational visibility for a growing engineering organization.
+            </p>
+</div>
+<div class="pb-6 border-b border-outline-variant">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Approach</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Established an event-driven core with explicit bounded contexts, decoupled external provider adapters, and standardized observability contracts. Replaced ad-hoc synchronous chains with durable, traceable state transitions.
+            </p>
+</div>
+<div>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Delivery Scope</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              End-to-end system blueprint, infrastructure-as-code foundation, architectural decision records (ADRs), and hands-on technical mentorship through production rollout.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-16">
+<div class="grid grid-cols-1 lg:grid-cols-12">
+<div class="lg:col-span-7 lg:pr-12 lg:border-r lg:border-outline-variant pb-12 lg:pb-0" id="articles">
+<div class="mb-8">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Selected Articles</p>
+</div>
+<ul class="divide-y divide-outline-variant border-t border-b border-outline-variant">
+<li class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+<a class="font-headline-sm text-headline-sm text-on-surface underline underline-offset-4 decoration-1 hover:text-on-surface-variant transition-colors duration-200" href="#articles">
+                On Boring Architecture and Operational Longevity
+              </a>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase shrink-0">Distributed Systems</span>
+</li>
+<li class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+<a class="font-headline-sm text-headline-sm text-on-surface underline underline-offset-4 decoration-1 hover:text-on-surface-variant transition-colors duration-200" href="#articles">
+                Designing Idempotent Workflows in Event-Driven Backends
+              </a>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase shrink-0">Architecture</span>
+</li>
+<li class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+<a class="font-headline-sm text-headline-sm text-on-surface underline underline-offset-4 decoration-1 hover:text-on-surface-variant transition-colors duration-200" href="#articles">
+                The Pragmatic Monolith-to-Modular Transition
+              </a>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase shrink-0">Cloud-Native</span>
+</li>
+</ul>
+</div>
+<div class="lg:col-span-5 lg:pl-12 flex flex-col justify-between" id="contact">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-6">Contact &amp; Inquiries</p>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">
+              Available for international remote roles and architectural advisory.
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+              If you are navigating a complex system redesign, scaling challenges, or seeking a Solutions Architect for your leadership team, write directly.
+            </p>
+</div>
+<div class="pt-6 border-t border-outline-variant space-y-3">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Direct Correspondence</p>
+<p>
+<a class="font-headline-sm text-headline-sm text-on-surface underline underline-offset-4 decoration-1 hover:text-on-surface-variant transition-colors duration-200" href="mailto:hello@silverman.pro">hello@silverman.pro</a>
+</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-6xl mx-auto px-8 py-8 gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">© 2025 Silverio Bernal. All rights reserved.</p>
+<nav aria-label="Footer Navigation" class="flex items-center gap-6"><a class="font-label-sm text-label-sm text-on-surface dark:text-inverse-on-surface underline underline-offset-4" href="#top">Home</a><a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#experience">Case Studies</a><a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#articles">Articles</a><a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#about">About</a><a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#contact">Contact</a></nav>
+</div>
+</footer>
+</body></html>

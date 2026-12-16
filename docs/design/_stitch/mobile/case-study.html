@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pilopia — Platform Modernization | Silverio Bernal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#cac5c5",
+            "surface-container-high": "#e9e8e5",
+            "surface-variant": "#e3e2e0",
+            "surface-tint": "#5f5e5d",
+            "background": "#faf9f6",
+            "outline": "#767872",
+            "inverse-primary": "#c9c6c4",
+            "on-tertiary-container": "#868383",
+            "on-tertiary-fixed-variant": "#484646",
+            "primary": "#000000",
+            "secondary-container": "#e2dfd9",
+            "error": "#ba1a1a",
+            "inverse-on-surface": "#f2f1ee",
+            "secondary-fixed-dim": "#c9c6c0",
+            "surface-container-highest": "#e3e2e0",
+            "surface-container-low": "#f4f3f1",
+            "on-primary-fixed-variant": "#474745",
+            "primary-fixed": "#e5e2e0",
+            "tertiary-container": "#1c1b1b",
+            "on-background": "#1a1c1a",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#474742",
+            "on-secondary-container": "#63635e",
+            "surface-container": "#efeeeb",
+            "secondary": "#5f5e5a",
+            "on-primary": "#ffffff",
+            "on-surface": "#1a1c1a",
+            "primary-container": "#1c1c1a",
+            "on-tertiary-fixed": "#1c1b1b",
+            "on-surface-variant": "#464742",
+            "on-error": "#ffffff",
+            "inverse-surface": "#2f312f",
+            "surface": "#faf9f6",
+            "on-secondary-fixed": "#1c1c18",
+            "outline-variant": "#c7c7c0",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#faf9f6",
+            "on-error-container": "#93000a",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#e5e2dc",
+            "on-primary-fixed": "#1c1c1a",
+            "surface-dim": "#dbdad7",
+            "primary-fixed-dim": "#c9c6c4",
+            "error-container": "#ffdad6",
+            "tertiary": "#000000",
+            "on-primary-container": "#858382",
+            "tertiary-fixed": "#e6e1e1"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "margin": "2rem",
+            "space-lg": "2rem",
+            "space-sm": "0.5rem",
+            "space-xl": "4rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Newsreader"],
+            "body-md": ["Newsreader"],
+            "display-lg-mobile": ["Newsreader"],
+            "headline-lg-mobile": ["Newsreader"],
+            "body-lg": ["Newsreader"],
+            "headline-md": ["Newsreader"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Newsreader"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Newsreader"]
+          },
+          "fontSize": {
+            "display-lg": ["56px", { "lineHeight": "62px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "body-md": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-lg": ["20px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-sm": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-surface-container-high selection:text-on-surface">
+<div class="min-h-screen flex flex-col max-w-md mx-auto bg-surface">
+<!-- Top Masthead -->
+<header class="bg-surface w-full px-5 py-5 border-b border-outline-variant"><div class="flex items-center justify-between gap-4"><div class="flex items-baseline gap-2 min-w-0"><a class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold whitespace-nowrap" href="#">Silverio Bernal</a><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Solutions Architect</span></div><button aria-label="Open navigation menu" class="p-1.5 -mr-1.5 text-on-surface hover:text-on-surface-variant transition-colors duration-200" type="button"><span class="material-symbols-outlined text-[22px] leading-none block">menu</span></button></div><nav aria-label="Primary" class="hidden"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">Home</a><a aria-current="page" class="font-label-md text-label-md text-on-surface underline underline-offset-4 decoration-1" href="#">Case Studies</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">Articles</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">About</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">Contact</a></nav></header>
+<!-- Main Content -->
+<main class="flex-1 px-5 py-8 space-y-8">
+<!-- Breadcrumb -->
+<div>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface underline underline-offset-4 decoration-1 transition-colors duration-200" href="#">
+          ← Back to Case Studies
+        </a>
+</div>
+<!-- Case Study Header -->
+<header class="space-y-4">
+<p class="font-label-sm text-label-sm text-on-surface-variant">
+          CASE STUDY 01 · DISTRIBUTED SYSTEMS
+        </p>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-on-surface">
+          Pilopia — Platform Modernization
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Re-architecting a tightly coupled legacy commerce core into an event-driven, fault-tolerant platform capable of independent domain evolution.
+        </p>
+</header>
+<!-- Stacked Metadata Rows -->
+<section aria-label="Engagement Metadata" class="border-t border-outline-variant">
+<div class="py-3.5 border-b border-outline-variant flex justify-between items-baseline gap-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Role</span>
+<span class="font-body-sm text-body-sm text-on-surface text-right">Lead Solutions Architect</span>
+</div>
+<div class="py-3.5 border-b border-outline-variant flex justify-between items-baseline gap-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Scope</span>
+<span class="font-body-sm text-body-sm text-on-surface text-right">Distributed Systems · Cloud</span>
+</div>
+<div class="py-3.5 border-b border-outline-variant flex justify-between items-baseline gap-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Engagement</span>
+<span class="font-body-sm text-body-sm text-on-surface text-right">International Remote</span>
+</div>
+</section>
+<!-- Section 01 -->
+<article class="space-y-4 pt-2">
+<div class="border-b border-outline-variant pb-2">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">
+            01 Architectural Challenge
+          </h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+          Pilopia’s core platform had grown organically into a monolithic application where order orchestration, inventory reservation, and billing shared a single relational database schema. As transaction volume and product complexity increased, deployments became high-risk events requiring coordinated freezes across engineering teams.
+        </p>
+<p class="font-body-md text-body-md text-on-surface">
+          Cross-domain table locks during peak reconciliation windows caused cascading latency spikes. Without clear bounded contexts, introducing new payment providers or regional fulfillment rules required invasive changes across unrelated modules.
+        </p>
+</article>
+<!-- Section 02 -->
+<article class="space-y-4 pt-2">
+<div class="border-b border-outline-variant pb-2">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">
+            02 System Design Approach
+          </h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+          Rather than attempting a disruptive full-system rewrite, we applied a strangler-fig migration strategy anchored by strict domain boundaries. We began by isolating read-heavy catalog queries behind an API gateway while establishing an append-only event log for state transitions.
+        </p>
+<div class="bg-surface-container-lowest border border-outline-variant p-5 my-4">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Architectural Principle</p>
+<p class="font-body-md text-body-md text-on-surface italic">
+            “Extract boundaries around data ownership first; network protocols and service topology follow the consistency requirements of each domain.”
+          </p>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+          Order fulfillment and billing were decoupled using idempotent command handlers and outbox-pattern event publishing. This guaranteed at-least-once delivery without distributed two-phase commits, allowing downstream consumers to process state changes asynchronously.
+        </p>
+</article>
+<!-- Section 03 -->
+<article class="space-y-4 pt-2">
+<div class="border-b border-outline-variant pb-2">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">
+            03 Delivery Scope &amp; Trade-offs
+          </h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+          Moving from synchronous database transactions to eventual consistency introduced operational complexity in observability and dead-letter handling. We invested early in distributed tracing and deterministic replay tooling so engineers could inspect and recover failed workflows without manual database intervention.
+        </p>
+<p class="font-body-md text-body-md text-on-surface">
+          To avoid premature microservice sprawl, several closely related administrative functions were intentionally retained within a modular monolith. This balanced deployment autonomy for high-churn domains with low operational overhead for stable back-office capabilities.
+        </p>
+</article>
+<!-- Related Articles -->
+<section aria-label="Related Articles" class="pt-6 border-t border-outline-variant space-y-4">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase">
+          Related Articles
+        </h2>
+<ul class="divide-y divide-outline-variant border-t border-b border-outline-variant">
+<li class="py-4">
+<a class="font-headline-sm text-headline-sm text-on-surface underline underline-offset-4 decoration-1 hover:text-on-surface-variant transition-colors duration-200 block" href="#">
+              Boundaries Before Microservices →
+            </a>
+</li>
+<li class="py-4">
+<a class="font-headline-sm text-headline-sm text-on-surface underline underline-offset-4 decoration-1 hover:text-on-surface-variant transition-colors duration-200 block" href="#">
+              Idempotency in Distributed Workflows →
+            </a>
+</li>
+</ul>
+</section>
+</main>
+<!-- Minimalist Editorial Footer -->
+<footer class="bg-surface w-full px-5 py-8 border-t border-outline-variant mt-8">
+<div class="flex flex-col gap-4">
+<nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-2">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">Articles</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">Contact</a>
+</nav>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          © 2025 Silverio Bernal. All rights reserved.
+        </p>
+</div>
+</footer>
+</div>
+</body></html>

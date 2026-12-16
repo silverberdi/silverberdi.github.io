@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Boundaries Before Microservices — Silverio Bernal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#cac5c5",
+            "surface-container-high": "#e9e8e5",
+            "surface-variant": "#e3e2e0",
+            "surface-tint": "#5f5e5d",
+            "background": "#faf9f6",
+            "outline": "#767872",
+            "inverse-primary": "#c9c6c4",
+            "on-tertiary-container": "#868383",
+            "on-tertiary-fixed-variant": "#484646",
+            "primary": "#000000",
+            "secondary-container": "#e2dfd9",
+            "error": "#ba1a1a",
+            "inverse-on-surface": "#f2f1ee",
+            "secondary-fixed-dim": "#c9c6c0",
+            "surface-container-highest": "#e3e2e0",
+            "surface-container-low": "#f4f3f1",
+            "on-primary-fixed-variant": "#474745",
+            "primary-fixed": "#e5e2e0",
+            "tertiary-container": "#1c1b1b",
+            "on-background": "#1a1c1a",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#474742",
+            "on-secondary-container": "#63635e",
+            "surface-container": "#efeeeb",
+            "secondary": "#5f5e5a",
+            "on-primary": "#ffffff",
+            "on-surface": "#1a1c1a",
+            "primary-container": "#1c1c1a",
+            "on-tertiary-fixed": "#1c1b1b",
+            "on-surface-variant": "#464742",
+            "on-error": "#ffffff",
+            "inverse-surface": "#2f312f",
+            "surface": "#faf9f6",
+            "on-secondary-fixed": "#1c1c18",
+            "outline-variant": "#c7c7c0",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#faf9f6",
+            "on-error-container": "#93000a",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#e5e2dc",
+            "on-primary-fixed": "#1c1c1a",
+            "surface-dim": "#dbdad7",
+            "primary-fixed-dim": "#c9c6c4",
+            "error-container": "#ffdad6",
+            "tertiary": "#000000",
+            "on-primary-container": "#858382",
+            "tertiary-fixed": "#e6e1e1"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "margin": "2rem",
+            "space-lg": "2rem",
+            "space-sm": "0.5rem",
+            "space-xl": "4rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "display-lg": [
+              "Newsreader"
+            ],
+            "body-md": [
+              "Newsreader"
+            ],
+            "display-lg-mobile": [
+              "Newsreader"
+            ],
+            "headline-lg-mobile": [
+              "Newsreader"
+            ],
+            "body-lg": [
+              "Newsreader"
+            ],
+            "headline-md": [
+              "Newsreader"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Newsreader"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Newsreader"
+            ]
+          },
+          "fontSize": {
+            "display-lg": [
+              "56px",
+              {
+                "lineHeight": "62px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "18px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg-mobile": [
+              "36px",
+              {
+                "lineHeight": "42px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "34px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "20px",
+              {
+                "lineHeight": "32px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-md": [
+              "28px",
+              {
+                "lineHeight": "34px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "400"
+              }
+            ],
+            "label-lg": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg": [
+              "40px",
+              {
+                "lineHeight": "46px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "400"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-sm": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.06em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-sm": [
+              "22px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.005em",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-surface-container-highest selection:text-on-surface">
+<!-- Top Masthead -->
+<header class="bg-surface border-b border-outline-variant w-full">
+<div class="flex flex-wrap justify-between items-center w-full max-w-6xl mx-auto px-5 py-5 gap-y-3"><div class="flex items-baseline gap-x-2"><a class="font-headline-sm text-headline-sm text-on-surface tracking-tight" href="#">Silverio Bernal</a><span class="font-label-md text-label-md text-on-surface-variant">Solutions Architect</span></div><nav aria-label="Primary Navigation" class="hidden"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">Home</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">Case Studies</a><a class="font-label-md text-label-md text-on-surface underline underline-offset-4 decoration-1" href="#">Articles</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">About</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">Contact</a></nav><button aria-label="Open navigation menu" class="p-1 text-on-surface hover:text-on-surface-variant transition-colors duration-200 flex items-center justify-center" type="button"><span class="material-symbols-outlined">menu</span></button></div>
+</header>
+<!-- Main Article Canvas -->
+<main class="w-full max-w-xl mx-auto px-5 py-8">
+<!-- Breadcrumb -->
+<div class="mb-8">
+<a class="inline-block font-label-md text-label-md text-on-surface-variant hover:text-on-surface underline underline-offset-4 decoration-1 transition-colors duration-200" href="#">
+        ← Back to Articles
+      </a>
+</div>
+<!-- Article Header -->
+<article>
+<header class="pb-8 border-b border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-4">
+          SYSTEM DESIGN · ARCHITECTURE · 2025
+        </p>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-4">
+          Boundaries Before Microservices
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Why premature distribution compounds operational complexity, and how disciplined module boundaries inside a single deployable unit create the optionality most teams actually need.
+        </p>
+</header>
+<!-- Article Body -->
+<div class="pt-8 space-y-6">
+<p class="font-body-md text-body-md text-on-surface">
+          Across enterprise modernization engagements, the most expensive architectural mistakes rarely stem from choosing the wrong database or cloud provider. They begin when an organization mistakes physical distribution for logical modularity.
+        </p>
+<p class="font-body-md text-body-md text-on-surface">
+          Teams facing slow release cycles or tangled domain logic often reach for microservices as an escape hatch. Yet without clear, enforced boundaries in the underlying domain model, splitting a monolith simply moves the coupling across a network—where it becomes harder to observe, slower to debug, and far more costly to refactor.
+        </p>
+<h2 class="font-headline-sm text-headline-sm text-on-surface pt-4">
+          The Hidden Cost of Network Boundaries
+        </h2>
+<p class="font-body-md text-body-md text-on-surface">
+          Every network hop introduces latency, partial failure modes, and eventual consistency trade-offs. In-process method calls are deterministic; distributed RPCs require retries, idempotency keys, circuit breakers, and distributed tracing just to maintain baseline reliability.
+        </p>
+<p class="font-body-md text-body-md text-on-surface">
+          When domain boundaries are still shifting—which is true for most growing products—cross-service contracts calcify prematurely. A simple schema change that once took a single pull request now demands coordinated multi-repo deployments and backward-compatible versioning.
+        </p>
+<!-- Pull Quote -->
+<blockquote class="my-8 pl-4 border-l border-on-surface">
+<p class="font-body-lg text-body-lg italic text-on-surface">
+            “If you cannot enforce clean module boundaries inside a single codebase, you will not magically discover them by adding a network layer between your teams.”
+          </p>
+</blockquote>
+<h2 class="font-headline-sm text-headline-sm text-on-surface pt-4">
+          Modular Monoliths as a Stepping Stone
+        </h2>
+<p class="font-body-md text-body-md text-on-surface">
+          A well-structured modular monolith preserves the operational simplicity of a single deployment while enforcing strict internal contracts. Each domain module owns its data schema, exposes a narrow public interface, and communicates with peer modules through explicit, versioned application events or service facades.
+        </p>
+<p class="font-body-md text-body-md text-on-surface">
+          Crucially, this structure allows engineering leaders to test whether a boundary is real before paying the distributed systems tax. If two modules constantly require synchronous joins or shared transactions, the boundary was drawn in the wrong place—and fixing it in-process is trivial.
+        </p>
+<h2 class="font-headline-sm text-headline-sm text-on-surface pt-4">
+          When Extraction Makes Sense
+        </h2>
+<p class="font-body-md text-body-md text-on-surface">
+          Extraction into an independent service should be a deliberate response to a concrete operational driver: divergent scaling profiles, strict regulatory isolation, independent release cadences for autonomous teams, or specialized runtime requirements.
+        </p>
+<p class="font-body-md text-body-md text-on-surface">
+          When those drivers emerge, a codebase with established logical boundaries makes extraction mechanical. The interface is already defined, the data ownership is already isolated, and the transition becomes a low-risk infrastructure change rather than a multi-quarter rewrite.
+        </p>
+</div>
+</article>
+<!-- Related Case Studies -->
+<section aria-labelledby="related-heading" class="mt-12 pt-8 border-t border-outline-variant">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant mb-6" id="related-heading">
+        RELATED CASE STUDIES
+      </h2>
+<ul class="divide-y divide-outline-variant border-t border-b border-outline-variant">
+<li class="py-4">
+<a class="font-headline-sm text-headline-sm text-on-surface underline underline-offset-4 decoration-1 hover:text-on-surface-variant transition-colors duration-200 block" href="#">
+            Pilopia — Platform Modernization →
+          </a>
+</li>
+<li class="py-4">
+<a class="font-headline-sm text-headline-sm text-on-surface underline underline-offset-4 decoration-1 hover:text-on-surface-variant transition-colors duration-200 block" href="#">
+            Anonymized Enterprise Event Mesh (Draft) →
+          </a>
+</li>
+</ul>
+</section>
+</main>
+<!-- Minimalist Editorial Footer -->
+<footer class="bg-surface border-t border-outline-variant w-full mt-12">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-6xl mx-auto px-5 py-8 gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center md:text-left">
+        © 2025 Silverio Bernal. All rights reserved.
+      </p>
+<nav aria-label="Footer Navigation" class="flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-on-surface underline underline-offset-4" href="#">Articles</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">Contact</a>
+</nav>
+</div>
+</footer>
+</body></html>
