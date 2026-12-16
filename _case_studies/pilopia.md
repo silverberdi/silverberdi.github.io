@@ -1,29 +1,26 @@
 ---
-title: "Pilopia — Domain-First Platform Architecture"
+title: "Pilopia: Independent games, shared platform services"
 slug: pilopia
-order: "01"
-summary: "Structuring a modular platform around explicit bounded contexts, domain-first boundaries, and deferred infrastructure coupling."
-role: "Solutions Architect"
-engagement: "Platform Architecture"
-scope: "Domain Modeling · Bounded Contexts · Modular Architecture"
-related_articles:
-  - 2026-07-10-a-bounded-context-is-not-a-folder
-  - 2026-07-10-domain-first-is-not-anti-infrastructure
+order: "02"
+name: "Pilopia"
+summary: "Keeping three educational games independently releasable while moving common identity, progress and analytics contracts into one API."
+role: "Solutions Architect & Builder"
+engagement: "Independent Product"
+scope: "Web Games · Shared API · Privacy Boundaries"
+project_status: "Live games"
 published: true
 ---
 
-## 01 · Architectural Challenge
+## 01 · The problem
 
-As a platform grows, folder organization alone does not prevent cross-domain coupling. When business rules, persistence concerns, and external integrations leak across module boundaries, every change becomes harder to reason about and test in isolation.
+Múltiplo, Boxio and Picas y Fijas have different gameplay and release schedules. They share a brand and some platform needs, but stitching all three into one frontend would make changes to one game affect the others. Implementing identity and analytics three times would create a different maintenance problem.
 
-## 02 · Decisions & Approach
+## 02 · Decisions and trade-offs
 
-The architecture prioritized explicit domain boundaries before committing to infrastructure-specific abstractions:
+- **Release each game independently.** Each game keeps its own repository and frontend deployment. The Pilopia site brings them together for visitors, while a new release of Múltiplo does not require rebuilding the other games. The cost is that integrations need explicit contracts, rather than imports from a shared application.
+- **Share services at the API boundary.** A modular Fastify API with PostgreSQL defines versioned contracts for shared capabilities and game-specific endpoints. I kept those modules in one backend rather than introducing separate services before the product needed them.
+- **Protect the free play experience.** Local gameplay should not depend on reporting being online. Analytics and access to children's progress belong behind a separate boundary, not inside gameplay screens. The product commitment is free play without ads; reporting for families and schools is a separate product direction.
 
-- Separated core domain logic from storage and delivery mechanisms using clear contract boundaries.
-- Treated bounded contexts as semantic and transactional boundaries rather than mere directory conventions.
-- Kept aggregate and event boundaries pragmatic, introducing asynchronous decoupling only where workflow independence justified the operational complexity.
+## 03 · Evidence and limits
 
-## 03 · Verifiable Outcomes
-
-The resulting structure keeps domain rules testable without database or framework bootstrapping, preserves clean seams for future storage or integration changes, and serves as the architectural foundation documented in the accompanying essays.
+The [public site](https://pilopia.com/) brings the games together. The separate [Múltiplo](https://github.com/Pilopia/multiplo), [Boxio](https://github.com/Pilopia/boxio) and [Picas y Fijas](https://github.com/Pilopia/picas-fijas) repositories, and the [API architecture and contracts](https://github.com/Pilopia/pilopia-api/blob/main/docs/ARCHITECTURE.md), show where the boundaries land. Shared service rollout is incremental; this case does not claim that all games are on the same integration version or that paid reporting is available.
