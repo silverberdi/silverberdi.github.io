@@ -123,6 +123,12 @@ layout: default
       <div class="home-contact__channels">
         <div class="home-contact__links">
           <a class="editorial-link" href="{{ '/contact/' | relative_url }}">Get in touch &rarr;</a>
+          {% if site.linkedin_username %}
+          <a class="editorial-link" href="https://linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener">LinkedIn</a>
+          {% endif %}
+          {% if site.github_username %}
+          <a class="editorial-link" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub</a>
+          {% endif %}
         </div>
       </div>
     </div>
