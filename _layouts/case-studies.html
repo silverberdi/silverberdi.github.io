@@ -1,0 +1,41 @@
+---
+layout: default
+---
+
+<section class="page-intro">
+  <p class="eyebrow">Selected Work &amp; Architecture</p>
+  <h1 class="page-intro__title">{{ page.title | default: "Case Studies" }}</h1>
+  {% if page.description %}
+  <p class="page-intro__lead">{{ page.description }}</p>
+  {% endif %}
+</section>
+
+<section class="cs-list" aria-label="Case studies index">
+  {% assign sorted_cases = site.case_studies | sort: "order" %}
+  {% for item in sorted_cases %}
+    {% unless item.draft == true or item.published == false %}
+    <article class="cs-row">
+      <div class="cs-row__aside">
+        <span class="cs-row__order">{{ item.order | default: forloop.index }}</span>
+        <span class="cs-row__status">Published</span>
+      </div>
+
+      <div class="cs-row__content">
+        <h2 class="cs-row__title">{{ item.title }}</h2>
+        {% if item.scope %}
+        <p class="cs-row__scope">{{ item.scope }}</p>
+        {% endif %}
+        {% if item.summary %}
+        <p class="cs-row__summary">{{ item.summary }}</p>
+        {% endif %}
+        <div class="cs-row__actions">
+          <a class="editorial-link" href="{{ item.url | relative_url }}">Read case study &rarr;</a>
+          {% if item.related_articles and item.related_articles.size > 0 %}
+          <a class="editorial-link" href="{{ item.url | relative_url }}#related-articles">Related articles</a>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endunless %}
+  {% endfor %}
+</section>
