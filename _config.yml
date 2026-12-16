@@ -31,6 +31,21 @@ google_fonts:
   - name: "Roboto Mono"
     weights: "100..700"
 
+# Collections
+collections:
+  case_studies:
+    output: true
+    permalink: /case-studies/:slug/
+
+exclude:
+  - openspec
+  - docs
+  - prompts
+  - ToDo
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+
 # Defaults
 defaults:
   - scope:
@@ -39,6 +54,11 @@ defaults:
     values:
       layout: post
       author: Silverberdi
+  - scope:
+      path: ""
+      type: case_studies
+    values:
+      layout: case-study
   - scope:
       path: ""
       type: pages

@@ -1,0 +1,66 @@
+---
+layout: default
+---
+
+<section class="page-intro">
+  <p class="eyebrow">Writing &amp; Technical Notes</p>
+  <h1 class="page-intro__title">{{ page.title | default: "Articles" }}</h1>
+  <p class="page-intro__lead">
+    {{ page.description | default: "Essays and field notes on systems design, architectural trade-offs, and AI-assisted engineering." }}
+  </p>
+</section>
+
+{% assign tag_names = "" | split: "" %}
+{% for tag in site.tags %}
+  {% assign tag_names = tag_names | push: tag[0] %}
+{% endfor %}
+{% assign sorted_tags = tag_names | sort_natural %}
+
+<div class="articles-filters" data-articles-filter role="group" aria-label="Filter articles by topic">
+  <button type="button" class="articles-filter-btn" data-filter-tag="all" aria-pressed="true">All ({{ site.posts | size }})</button>
+  {% for tag_name in sorted_tags %}
+  <button type="button" class="articles-filter-btn" data-filter-tag="{{ tag_name | escape }}" aria-pressed="false">{{ tag_name }}</button>
+  {% endfor %}
+</div>
+
+<section aria-label="Articles Index">
+  {% for post in site.posts %}
+    {% assign post_tags_str = post.tags | join: "," %}
+    <article class="articles-list__row" data-article-tags="{{ post_tags_str | escape }}">
+      <div>
+        <p class="articles-list__meta">
+          {% if post.tags and post.tags.size > 0 %}{{ post.tags | join: " · " }} · {% endif %}{{ post.date | date: "%b %d, %Y" }}
+        </p>
+      </div>
+
+      <div class="articles-list__spacer" aria-hidden="true"></div>
+
+      <div>
+        <h2 class="articles-list__title">
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        </h2>
+        <p class="articles-list__excerpt">
+          {% if post.description %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | strip_newlines | truncatewords: 35 }}{% endif %}
+        </p>
+        <div class="articles-list__actions">
+          <a class="editorial-link" href="{{ post.url | relative_url }}">Read article &rarr;</a>
+          {% for cs in site.case_studies %}
+            {% unless cs.draft == true or cs.published == false %}
+              {% if cs.related_articles %}
+                {% for ref_slug in cs.related_articles %}
+                  {% if post.path contains ref_slug or post.url contains ref_slug %}
+                  <a class="editorial-link" href="{{ cs.url | relative_url }}">Related: {{ cs.title }} &rarr;</a>
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+            {% endunless %}
+          {% endfor %}
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+
+  <p class="articles-empty" data-articles-empty hidden>No articles match the selected topic.</p>
+</section>
+
+<script src="{{ '/assets/js/articles-filter.js' | relative_url }}" defer></script>

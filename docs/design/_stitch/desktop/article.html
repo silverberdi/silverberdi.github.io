@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Boundaries Before Microservices — Silverio Bernal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#cac5c5",
+            "surface-container-high": "#e9e8e5",
+            "surface-variant": "#e3e2e0",
+            "surface-tint": "#5f5e5d",
+            "background": "#faf9f6",
+            "outline": "#767872",
+            "inverse-primary": "#c9c6c4",
+            "on-tertiary-container": "#868383",
+            "on-tertiary-fixed-variant": "#484646",
+            "primary": "#000000",
+            "secondary-container": "#e2dfd9",
+            "error": "#ba1a1a",
+            "inverse-on-surface": "#f2f1ee",
+            "secondary-fixed-dim": "#c9c6c0",
+            "surface-container-highest": "#e3e2e0",
+            "surface-container-low": "#f4f3f1",
+            "on-primary-fixed-variant": "#474745",
+            "primary-fixed": "#e5e2e0",
+            "tertiary-container": "#1c1b1b",
+            "on-background": "#1a1c1a",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#474742",
+            "on-secondary-container": "#63635e",
+            "surface-container": "#efeeeb",
+            "secondary": "#5f5e5a",
+            "on-primary": "#ffffff",
+            "on-surface": "#1a1c1a",
+            "primary-container": "#1c1c1a",
+            "on-tertiary-fixed": "#1c1b1b",
+            "on-surface-variant": "#464742",
+            "on-error": "#ffffff",
+            "inverse-surface": "#2f312f",
+            "surface": "#faf9f6",
+            "on-secondary-fixed": "#1c1c18",
+            "outline-variant": "#c7c7c0",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#faf9f6",
+            "on-error-container": "#93000a",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#e5e2dc",
+            "on-primary-fixed": "#1c1c1a",
+            "surface-dim": "#dbdad7",
+            "primary-fixed-dim": "#c9c6c4",
+            "error-container": "#ffdad6",
+            "tertiary": "#000000",
+            "on-primary-container": "#858382",
+            "tertiary-fixed": "#e6e1e1"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "margin": "2rem",
+            "space-lg": "2rem",
+            "space-sm": "0.5rem",
+            "space-xl": "4rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Newsreader"],
+            "body-md": ["Newsreader"],
+            "display-lg-mobile": ["Newsreader"],
+            "headline-lg-mobile": ["Newsreader"],
+            "body-lg": ["Newsreader"],
+            "headline-md": ["Newsreader"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Newsreader"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Newsreader"]
+          },
+          "fontSize": {
+            "display-lg": ["56px", { "lineHeight": "62px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "body-md": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-lg": ["20px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-sm": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="w-full bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full max-w-6xl mx-auto px-8 py-6">
+<a class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface tracking-tight" href="#">Silverio Bernal <span class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant ml-2">Solutions Architect</span></a>
+<nav aria-label="Primary" class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">Case Studies</a>
+<a aria-current="page" class="font-label-md text-label-md text-on-surface dark:text-inverse-on-surface underline underline-offset-4 decoration-1" href="#">Articles</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">About</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">Contact</a>
+</nav>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-6xl mx-auto px-8 py-space-xl">
+<article class="max-w-2xl mx-auto">
+<!-- Breadcrumb -->
+<div class="mb-space-lg">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface underline underline-offset-4 decoration-1 transition-colors duration-200" href="#">
+          ← Back to Articles
+        </a>
+</div>
+<!-- Article Header -->
+<header class="pb-space-lg border-b border-outline-variant mb-space-lg">
+<p class="font-label-sm text-label-sm text-secondary mb-space-md">
+          SYSTEM DESIGN · ARCHITECTURE · 2025
+        </p>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface mb-space-md">
+          Boundaries Before Microservices
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+          Why premature service decomposition amplifies coupling, and how to establish logical module boundaries first.
+        </p>
+</header>
+<!-- Article Body -->
+<div class="space-y-6">
+<p class="font-body-md text-body-md text-on-surface">
+          Across enterprise engineering organizations, few architectural decisions carry as much operational inertia as splitting a system into distributed services. When teams reach for microservices to solve organizational friction or perceived scaling limits before domain boundaries are well understood, they rarely eliminate coupling. Instead, they relocate it—from in-memory method calls to asynchronous network hops, shared schemas, and coordinated deployments.
+        </p>
+<p class="font-body-md text-body-md text-on-surface">
+          The result is a distributed monolith: a system that bears all the latency, observability, and transactional complexity of distributed computing while retaining the rigid, lockstep change patterns of a tightly coupled codebase. Before a single network boundary is drawn, the architecture must prove that its logical seams can hold.
+        </p>
+<h2 class="font-headline-md text-headline-md text-on-surface pt-space-md">
+          The Hidden Cost of Network Boundaries
+        </h2>
+<p class="font-body-md text-body-md text-on-surface">
+          In a single-process system, refactoring a poorly drawn boundary is a local, compiler-assisted operation. Once that same boundary crosses a network, every adjustment requires versioning contracts, maintaining backward compatibility, and coordinating rollouts across independent release cycles.
+        </p>
+<p class="font-body-md text-body-md text-on-surface">
+          Network boundaries also force teams to confront partial failure, eventual consistency, and distributed tracing far earlier than the business domain warrants. When domain concepts are still fluid—as they almost always are during the first eighteen months of a platform's life—these constraints slow down discovery and calcify immature abstractions.
+        </p>
+<!-- Pull Quote -->
+<blockquote class="my-space-lg pl-6 border-l border-outline-variant">
+<p class="font-body-lg text-body-lg italic text-on-surface">
+            “If you cannot enforce clean module boundaries inside a single deployable unit, separating those modules over HTTP will not make them independent.”
+          </p>
+</blockquote>
+<h2 class="font-headline-md text-headline-md text-on-surface pt-space-md">
+          Modular Monoliths as a Stepping Stone
+        </h2>
+<p class="font-body-md text-body-md text-on-surface">
+          A well-structured modular monolith offers the architectural discipline of service-oriented design without the operational tax of distributed infrastructure. Each domain module owns its data model, exposes a narrow public interface, and communicates with peer modules exclusively through explicit contracts rather than direct table joins or shared internal types.
+        </p>
+<p class="font-body-md text-body-md text-on-surface">
+          Enforcing these rules through static analysis, package visibility, and architectural fitness functions allows teams to test their domain boundaries under real production workloads. When a seam turns out to be wrong, merging or reshaping modules takes hours rather than quarters.
+        </p>
+<h2 class="font-headline-md text-headline-md text-on-surface pt-space-md">
+          When Extraction Makes Sense
+        </h2>
+<p class="font-body-md text-body-md text-on-surface">
+          Extraction into an independent service should be an evidence-based response to a specific operational pressure, not a default starting posture. Three signals reliably justify the transition: genuinely divergent scaling profiles that require independent compute topologies, strict isolation requirements for security or compliance, and autonomous team ownership where deployment cadence is blocked by a shared release train.
+        </p>
+<p class="font-body-md text-body-md text-on-surface">
+          When those conditions arrive, a system built on clear logical boundaries can extract a module into its own service with minimal friction—because the hard architectural work of decoupling was already complete.
+        </p>
+</div>
+<!-- Related Case Studies -->
+<section class="mt-space-xl pt-space-lg border-t border-outline-variant">
+<h2 class="font-label-sm text-label-sm text-secondary mb-space-md">
+          RELATED CASE STUDIES
+        </h2>
+<ul class="divide-y divide-outline-variant border-t border-b border-outline-variant">
+<li class="py-4">
+<a class="font-headline-sm text-headline-sm text-on-surface hover:text-on-surface-variant underline underline-offset-4 decoration-1 transition-colors duration-200" href="#">
+              Pilopia — Platform Modernization →
+            </a>
+</li>
+<li class="py-4">
+<a class="font-headline-sm text-headline-sm text-on-surface hover:text-on-surface-variant underline underline-offset-4 decoration-1 transition-colors duration-200" href="#">
+              Anonymized Enterprise Event Mesh (Draft) →
+            </a>
+</li>
+</ul>
+</section>
+</article>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-6xl mx-auto px-8 py-8 gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+        © 2025 Silverio Bernal. All rights reserved.
+      </p>
+<nav aria-label="Footer" class="flex flex-wrap items-center gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">Case Studies</a>
+<a aria-current="page" class="font-label-sm text-label-sm text-on-surface dark:text-inverse-on-surface underline underline-offset-4" href="#">Articles</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">About</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:underline hover:underline-offset-4 transition-colors duration-200" href="#">Contact</a>
+</nav>
+</div>
+</footer>
+</body></html>

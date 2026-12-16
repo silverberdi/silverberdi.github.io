@@ -1,0 +1,49 @@
+---
+layout: default
+---
+
+<div class="cs-back">
+  <a class="editorial-link" href="{{ '/case-studies/' | relative_url }}">&larr; Back to Case Studies</a>
+</div>
+
+<header class="cs-detail-header">
+  <p class="eyebrow">Case Study {{ page.order }}{% if page.scope %} · {{ page.scope }}{% endif %}</p>
+  <h1 class="page-intro__title">{{ page.title }}</h1>
+  {% if page.summary %}
+  <p class="cs-detail-header__summary">{{ page.summary }}</p>
+  {% endif %}
+</header>
+
+<section class="cs-meta" aria-label="Engagement Metadata">
+  <div>
+    <p class="cs-meta__label">Role</p>
+    <p class="cs-meta__value">{{ page.role | default: "Solutions Architect" }}</p>
+  </div>
+  <div>
+    <p class="cs-meta__label">Engagement</p>
+    <p class="cs-meta__value">{{ page.engagement | default: "Architecture & Delivery" }}</p>
+  </div>
+  <div>
+    <p class="cs-meta__label">Scope</p>
+    <p class="cs-meta__value">{{ page.scope }}</p>
+  </div>
+</section>
+
+<article class="cs-body">
+  {{ content }}
+</article>
+
+{% if page.related_articles and page.related_articles.size > 0 %}
+<section id="related-articles" class="cs-related" aria-label="Related Articles">
+  <p class="eyebrow">Related Articles</p>
+  <div class="cs-related__grid">
+    {% for ref_slug in page.related_articles %}
+      {% for post in site.posts %}
+        {% if post.path contains ref_slug or post.url contains ref_slug %}
+        <a class="cs-related__link" href="{{ post.url | relative_url }}">{{ post.title }} &rarr;</a>
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

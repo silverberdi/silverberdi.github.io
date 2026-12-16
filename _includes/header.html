@@ -1,71 +1,61 @@
-<!-- begin header -->
-<header class="header">
-  <div class="container">
-    <div class="row">
-      <div class="col col-12">
-        <div class="header__inner">
-          <div class="logo">
-            <a class="logo__link" href="{{ "/" | relative_url }}">
-              {{ site.title }}
-            </a>
-          </div>
+{% assign current_url = page.url | default: '/' %}
+{% assign is_home = false %}
+{% if current_url == '/' or current_url == '/index.html' %}{% assign is_home = true %}{% endif %}
+{% assign is_cases = false %}
+{% if current_url contains '/case-studies' or page.layout == 'case-study' %}{% assign is_cases = true %}{% endif %}
+{% assign is_articles = false %}
+{% if current_url contains '/articles' or current_url contains '/archive' or current_url contains '/tags' or page.layout == 'post' %}{% assign is_articles = true %}{% endif %}
+{% assign is_about = false %}
+{% if current_url contains '/about' %}{% assign is_about = true %}{% endif %}
+{% assign is_contact = false %}
+{% if current_url contains '/contact' %}{% assign is_contact = true %}{% endif %}
 
-          <nav class="main-nav">
-            <div class="main-nav__box">
-              <ul class="nav__list list-reset">
-                <li class="nav__item">
-                  <a href="{{ "/" | relative_url }}" class="nav__link">Home</a>
-                </li>
-                <li class="nav__item">
-                  <a href="{{ "/archive/" | relative_url }}" class="nav__link">Archive</a>
-                </li>
-                <li class="nav__item">
-                  <a href="{{ "/tags/" | relative_url }}" class="nav__link">Tags</a>
-                </li>
-                <li class="nav__item">
-                  <a href="{{ "/about/" | relative_url }}" class="nav__link">About</a>
-                </li>
-                <li class="nav__item">
-                  <a href="{{ "/contact/" | relative_url }}" class="nav__link">Contact</a>
-                </li>
-              </ul>
-            </div>
-          </nav>
+<header class="site-header">
+  <div class="site-container site-header__inner">
+    <a class="site-brand" href="{{ '/' | relative_url }}">
+      <span class="site-brand__name">Silverio Bernal</span>
+      <span class="site-brand__role">Solutions Architect</span>
+    </a>
 
-          <div class="nav-button">
-            <div class="color-scheme-button">
-              <div class="toggle-theme">
-                <div class="toggle-moon" title="Enable dark mode" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                    <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="4">
-                      <path d="M37 32.11C33.94 33.6 24 35.5 18.25 29.75 12.5 24 14.4 14.06 15.89 11 9.5 13.38 5 19.52 5 26.69 5 35.41 12.09 42.5 20.81 42.5 27.98 42.5 34.12 38 36.5 31.61 36.74 31.88 37 32.11 37 32.11Z"/>
-                    </g>
-                  </svg>
-                </div>
-                <div class="toggle-sun" title="Enable light mode" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                    <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="4">
-                      <path stroke-linecap="round" d="m9.15 9.15l2.228 2.228M3 24h3.15m3 14.85l2.228-2.228M38.85 38.85l-2.228-2.228M45 24h-3.15m-3-14.85l-2.228 2.228M24 3v3.15"/>
-                      <path fill="currentColor" d="M24 36c6.627 0 12-5.373 12-12s-5.373-12-12-12s-12 5.373-12 12s5.373 12 12 12Z"/>
-                      <path stroke-linecap="round" d="M24 45v-3.15"/>
-                    </g>
-                  </svg>
-                </div>
-              </div>
-            </div>
+    <nav class="site-nav-desktop" aria-label="Primary Navigation">
+      <ul class="site-nav-desktop__list">
+        <li><a class="site-nav-desktop__link" href="{{ '/' | relative_url }}"{% if is_home %} aria-current="page"{% endif %}>Home</a></li>
+        <li><a class="site-nav-desktop__link" href="{{ '/case-studies/' | relative_url }}"{% if is_cases %} aria-current="page"{% endif %}>Case Studies</a></li>
+        <li><a class="site-nav-desktop__link" href="{{ '/articles/' | relative_url }}"{% if is_articles %} aria-current="page"{% endif %}>Articles</a></li>
+        <li><a class="site-nav-desktop__link" href="{{ '/about/' | relative_url }}"{% if is_about %} aria-current="page"{% endif %}>About</a></li>
+        <li><a class="site-nav-desktop__link" href="{{ '/contact/' | relative_url }}"{% if is_contact %} aria-current="page"{% endif %}>Contact</a></li>
+      </ul>
+    </nav>
 
-            <div class="search-button">
-              <svg class="search-button__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M221.09 64a157.09 157.09 0 10157.09 157.09A157.1 157.1 0 00221.09 64z" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="32"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="32" d="M338.29 338.29L448 448"/></svg>
-              <span class="search-button__text">Search posts...</span>
-            </div>
-          </div>
-
-          <div class="hamburger">
-            <div></div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <button
+      type="button"
+      class="site-nav-toggle"
+      data-nav-toggle
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      aria-label="Open navigation menu"
+    >
+      <svg class="site-nav-toggle__icon" data-icon-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="17" x2="20" y2="17" />
+      </svg>
+      <svg class="site-nav-toggle__icon" data-icon-close viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" hidden>
+        <line x1="6" y1="6" x2="18" y2="18" />
+        <line x1="18" y1="6" x2="6" y2="18" />
+      </svg>
+    </button>
   </div>
 </header>
-<!-- end header -->
+
+<nav id="mobile-nav" class="site-nav-mobile" aria-label="Mobile Navigation" hidden>
+  <div class="site-container">
+    <ul class="site-nav-mobile__list">
+      <li class="site-nav-mobile__item"><a class="site-nav-mobile__link" href="{{ '/' | relative_url }}"{% if is_home %} aria-current="page"{% endif %}>Home</a></li>
+      <li class="site-nav-mobile__item"><a class="site-nav-mobile__link" href="{{ '/case-studies/' | relative_url }}"{% if is_cases %} aria-current="page"{% endif %}>Case Studies</a></li>
+      <li class="site-nav-mobile__item"><a class="site-nav-mobile__link" href="{{ '/articles/' | relative_url }}"{% if is_articles %} aria-current="page"{% endif %}>Articles</a></li>
+      <li class="site-nav-mobile__item"><a class="site-nav-mobile__link" href="{{ '/about/' | relative_url }}"{% if is_about %} aria-current="page"{% endif %}>About</a></li>
+      <li class="site-nav-mobile__item"><a class="site-nav-mobile__link" href="{{ '/contact/' | relative_url }}"{% if is_contact %} aria-current="page"{% endif %}>Contact</a></li>
+    </ul>
+  </div>
+</nav>
