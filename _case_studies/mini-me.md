@@ -26,4 +26,4 @@ I wanted to spend less time relaying instructions between coding agents without 
 
 ## 03 · Evidence and limits
 
-The [project contract](https://github.com/silverberdi/mini-me/blob/main/docs/CONTRATO_RECTOR.md) describes the intended operating boundaries. [PR #710](https://github.com/silverberdi/mini-me/pull/710) is a concrete recovery example: it prevents a pending run from reusing an already closed or merged PR. Mini me is a personal engineering system, not an unattended production release service. The claim is a reviewable delivery path, not that every agent run succeeds or that all checks cover the entire application.
+One recovery case made the trade-off tangible. When a run resumes at the PR step, it checks the current state in GitHub. An already closed or merged PR cannot stand in for the new work. Mini me is a personal engineering system; it does not deploy project changes. Its value is a reviewable delivery path, with evidence that shows what each run actually tested.
