@@ -1429,7 +1429,20 @@ a:hover {
   margin-block-start: 3.5rem;
   padding-block-start: 2.5rem;
   border-block-start: 1px solid var(--color-border);
-  max-inline-size: 38rem;
+}
+
+#send-a-message {
+  scroll-margin-block-start: 6rem;
+}
+
+@media (min-width: 768px) {
+  .contact-form-section .editorial-form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .contact-form__message {
+    grid-column: 1 / -1;
+  }
 }
 
 .editorial-form {

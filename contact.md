@@ -36,13 +36,11 @@ description: Available for international remote Solutions Architect roles and ar
         </a>
       </li>
       {% endif %}
-      {% if site.email %}
       <li class="contact-channels-list__item">
-        <a class="editorial-link" href="mailto:{{ site.email }}">
-          Send an email directly ({{ site.email }}) &rarr;
+        <a class="editorial-link" href="#send-a-message">
+          Send a message &rarr;
         </a>
       </li>
-      {% endif %}
     </ul>
   </div>
 
@@ -77,11 +75,9 @@ description: Available for international remote Solutions Architect roles and ar
   </div>
 </section>
 
-<section class="contact-form-section" aria-label="Written Inquiry Form">
-  <p class="eyebrow">Alternative Written Inquiry</p>
-  <p class="home-hero__copy">
-    Prefer writing directly? You can also send a message below.
-  </p>
+<section class="contact-form-section" aria-labelledby="send-a-message">
+  <h2 id="send-a-message" tabindex="-1">Send a message</h2>
+  <p class="home-hero__copy">Tell me a little about your project or the role you&rsquo;re hiring for.</p>
 
   <form class="editorial-form" action="https://formspree.io/f/xpwzazyg" method="POST">
     <div>
@@ -92,7 +88,7 @@ description: Available for international remote Solutions Architect roles and ar
       <label class="editorial-form__label" for="contact-email">Your Email</label>
       <input id="contact-email" class="editorial-form__input" type="email" name="_replyto" required>
     </div>
-    <div>
+    <div class="contact-form__message">
       <label class="editorial-form__label" for="contact-message">Your Message</label>
       <textarea id="contact-message" class="editorial-form__input" name="message" rows="5" required></textarea>
     </div>
